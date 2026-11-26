@@ -49,7 +49,7 @@ export default function About() {
               Meet <em>Jass</em>
             </h2>
             <p className="about-body" data-reveal>
-              Jass is the artist behind Raindrop — known for warm, polished bridal looks that feel
+              Jass is the artist behind Raindrops — known for warm, polished bridal looks that feel
               personal. From South Asian weddings to Mehndi nights and every celebration in between,
               she brings artistry and care to every appointment.
             </p>
@@ -77,7 +77,7 @@ export default function About() {
                 loop
                 playsInline
                 preload={inView ? 'auto' : 'metadata'}
-                aria-label="Raindrop Beauty Salon studio reception"
+                aria-label="Raindrops Beauty Salon studio reception"
               />
             </div>
             <p className="about-media-caption">The studio · Abbotsford</p>

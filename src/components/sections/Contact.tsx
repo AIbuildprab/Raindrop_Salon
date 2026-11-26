@@ -53,7 +53,7 @@ export default function Contact() {
       <div className="section-inner">
         <ZariBand tone="deep" />
         <h2 className="section-title" data-reveal>
-          Beauty Salon Abbotsford — Book <em>Near Me</em>
+          Beauty Salon Abbotsford: Book <em>Near Me</em>
         </h2>
 
         <div className="contact-grid">
@@ -132,6 +132,11 @@ export default function Contact() {
 
           <div className="contact-map-col" data-reveal>
             <div className="map-wrap">
+              <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="map-fallback">
+                <span className="map-fallback-name">{STUDIO_DISPLAY_NAME}</span>
+                <span>{ADDRESS_FULL}</span>
+                <span className="map-fallback-link">Open in Google Maps</span>
+              </a>
               <iframe
                 src={MAPS_EMBED_URL}
                 title={`${BUSINESS_NAME} — ${ADDRESS_FULL}`}

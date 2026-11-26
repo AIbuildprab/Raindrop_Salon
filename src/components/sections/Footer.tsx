@@ -22,8 +22,8 @@ export default function Footer() {
       {/* The pallu: the ornate end of the length, where booking lives */}
       <section className="pallu" aria-labelledby="pallu-heading">
         <div className="pallu-rules" aria-hidden="true">
-          <ZariBand />
-          <ZariBand tone="deep" />
+          <ZariBand tone="ink" />
+          <ZariBand tone="ink" />
         </div>
         <div className="pallu-inner">
           <div className="pallu-copy">

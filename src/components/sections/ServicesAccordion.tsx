@@ -298,14 +298,14 @@ function PackageCard({ pkg }: { pkg: Package }) {
   return (
     <div className={`pkg-card${isPremium ? ' pkg-card--featured' : ''}`}>
       <div className="pkg-card-top">
-        <div className="pkg-badges">
-          <span className="pkg-badge">{pkg.badge}</span>
-        </div>
+        <div className="pkg-name">{pkg.name}</div>
         {isPremium && <span className="pkg-card-featured-tag">Popular</span>}
       </div>
 
-      <div className="pkg-name">{pkg.name}</div>
-      <p className="pkg-duration">{pkg.duration}</p>
+      <div className="pkg-badges">
+        <span className="pkg-badge">{pkg.badge}</span>
+        <span className="pkg-duration">{pkg.duration}</span>
+      </div>
 
       <div className="pkg-divider" aria-hidden="true" />
 
@@ -329,6 +329,8 @@ function PackageCard({ pkg }: { pkg: Package }) {
 
 export default function ServicesAccordion() {
   const [openId, setOpenId] = useState<string>('pre-wedding')
+  // Price categories collapse on phones only (CSS); on wider screens every list is always shown.
+  const [openCats, setOpenCats] = useState<number[]>([0])
 
   return (
     <section id="services" className="section-light">
@@ -387,13 +389,28 @@ export default function ServicesAccordion() {
         </div>
 
         <div className="menu-grid" data-stagger>
-          {MENU.map(category => (
-            <div key={category.title} className="menu-cat">
-              <div className="menu-cat-head">
-                <h4 className="menu-cat-title">{category.title}</h4>
-                {category.note && <span className="menu-cat-note">{category.note}</span>}
-              </div>
-              <ul className="menu-list">
+          {MENU.map((category, catIndex) => {
+            const catOpen = openCats.includes(catIndex)
+            return (
+            <div key={category.title} className="menu-cat" data-open={catOpen ? 'true' : 'false'}>
+              <button
+                type="button"
+                className="menu-cat-head"
+                aria-expanded={catOpen}
+                aria-controls={`menu-list-${catIndex}`}
+                onClick={() =>
+                  setOpenCats(prev =>
+                    prev.includes(catIndex) ? prev.filter(i => i !== catIndex) : [...prev, catIndex],
+                  )
+                }
+              >
+                <span className="menu-cat-heading">
+                  <span className="menu-cat-title">{category.title}</span>
+                  {category.note && <span className="menu-cat-note">{category.note}</span>}
+                </span>
+                <span className="menu-cat-chevron" aria-hidden="true"><ChevronIcon /></span>
+              </button>
+              <ul className="menu-list" id={`menu-list-${catIndex}`}>
                 {category.items.map(item => (
                   <li key={`${category.title}-${item.name}`} className="menu-row">
                     <a
@@ -413,7 +430,8 @@ export default function ServicesAccordion() {
                 ))}
               </ul>
             </div>
-          ))}
+            )
+          })}
         </div>
 
         <p className="menu-disclaimer" data-reveal>
