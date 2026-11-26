@@ -1,21 +1,20 @@
+import BookBar from '@/components/sections/BookBar'
 import Footer from '@/components/sections/Footer'
 import Nav from '@/components/sections/Nav'
 import SiteAnimations from '@/components/sections/SiteAnimations'
-import WhatsAppFloat from '@/components/sections/WhatsAppFloat'
 
 type SiteShellProps = {
   children: React.ReactNode
-  overlayHero?: boolean
 }
 
-export default function SiteShell({ children, overlayHero = false }: SiteShellProps) {
+export default function SiteShell({ children }: SiteShellProps) {
   return (
     <>
       <SiteAnimations />
-      <Nav overlayHero={overlayHero} />
+      <Nav />
       {children}
       <Footer />
-      <WhatsAppFloat />
+      <BookBar />
     </>
   )
 }

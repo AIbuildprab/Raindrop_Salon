@@ -8,6 +8,7 @@ import {
   useSyncExternalStore,
   type CSSProperties,
 } from 'react'
+import ZariBand from '@/components/ui/ZariBand'
 import {
   GALLERY_FILTERS,
   GALLERY_VIDEOS,
@@ -299,11 +300,10 @@ export default function GalleryGrid() {
   return (
     <section id="gallery" className="section-light">
       <div className="section-inner">
-        <span className="eyebrow" data-reveal>Gallery</span>
+        <ZariBand tone="deep" />
         <h2 className="section-title" data-reveal>
           The <em>Work</em>
         </h2>
-        <div className="gold-divider" />
 
         <div className="gallery-filters" data-reveal role="tablist" aria-label="Filter gallery">
           {GALLERY_FILTERS.map(key => (
@@ -348,7 +348,11 @@ export default function GalleryGrid() {
           >
             <InstagramIcon className="ig-cta-icon" size={18} gradientId="ig-grad-gallery" />
             <span>Follow {INSTAGRAM_HANDLE}</span>
-            <span className="ig-cta-arrow" aria-hidden="true">→</span>
+            <span className="ig-cta-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M4 12h15M13 6l6 6-6 6" />
+              </svg>
+            </span>
           </a>
         </div>
       </div>

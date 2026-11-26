@@ -1,7 +1,8 @@
 "use client"
 
-import { useState, useRef, MouseEvent } from 'react'
+import { useState } from 'react'
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon'
+import ZariBand from '@/components/ui/ZariBand'
 import { PHONE_DISPLAY, PHONE_TEL, whatsappInquireUrl } from '@/lib/contact'
 
 interface Step { label: string }
@@ -275,61 +276,36 @@ const MENU: MenuCategory[] = [
   },
 ]
 
-function TiltCard({ pkg, index }: { pkg: Package; index: number }) {
-  const cardRef = useRef<HTMLDivElement>(null)
-  const glowRef = useRef<HTMLDivElement>(null)
+function ArrowIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <path d="M4 12h15M13 6l6 6-6 6" />
+    </svg>
+  )
+}
 
-  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) return
-    const card = cardRef.current
-    const glow = glowRef.current
-    if (!card || !glow) return
+function ChevronIcon() {
+  return (
+    <svg viewBox="0 0 12 8" width="14" height="10" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <path d="M1 1l5 5 5-5" />
+    </svg>
+  )
+}
 
-    const rect = card.getBoundingClientRect()
-    const x = e.clientX - rect.left
-    const y = e.clientY - rect.top
-    const cx = rect.width / 2
-    const cy = rect.height / 2
-
-    const rotateX = ((y - cy) / cy) * -10
-    const rotateY = ((x - cx) / cx) * 10
-
-    card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(8px)`
-    glow.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(197,160,89,0.18) 0%, transparent 65%)`
-    glow.style.opacity = '1'
-  }
-
-  const handleMouseLeave = () => {
-    const card = cardRef.current
-    const glow = glowRef.current
-    if (!card || !glow) return
-    card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateZ(0px)'
-    glow.style.opacity = '0'
-  }
-
+function PackageCard({ pkg }: { pkg: Package }) {
   const isPremium = pkg.badge === 'Premium' || pkg.badge === 'Multi-Event' || pkg.badge === '2 Sessions'
 
   return (
-    <div
-      ref={cardRef}
-      className={`pkg-card${isPremium ? ' pkg-card--featured' : ''}`}
-      style={{ '--card-index': index } as React.CSSProperties}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-    >
-      <div ref={glowRef} className="pkg-card-glow" aria-hidden="true" />
-
+    <div className={`pkg-card${isPremium ? ' pkg-card--featured' : ''}`}>
       <div className="pkg-card-top">
-        <div className="pkg-card-number" aria-hidden="true">0{index + 1}</div>
+        <div className="pkg-badges">
+          <span className="pkg-badge">{pkg.badge}</span>
+        </div>
         {isPremium && <span className="pkg-card-featured-tag">Popular</span>}
       </div>
 
       <div className="pkg-name">{pkg.name}</div>
-
-      <div className="pkg-badges">
-        <span className="pkg-badge">{pkg.badge}</span>
-        <span className="pkg-duration">⏱ {pkg.duration}</span>
-      </div>
+      <p className="pkg-duration">{pkg.duration}</p>
 
       <div className="pkg-divider" aria-hidden="true" />
 
@@ -345,7 +321,7 @@ function TiltCard({ pkg, index }: { pkg: Package; index: number }) {
       ))}
 
       <a href={PHONE_TEL} className="pkg-cta">
-        Inquire to Book <span aria-hidden="true">→</span>
+        Inquire to Book <ArrowIcon />
       </a>
     </div>
   )
@@ -357,11 +333,10 @@ export default function ServicesAccordion() {
   return (
     <section id="services" className="section-light">
       <div className="section-inner">
-        <span className="eyebrow" data-reveal>Services</span>
+        <ZariBand tone="deep" />
         <h2 className="section-title" data-reveal>
           Hair &amp; Makeup, Laser Hair Removal &amp; <em>Facials</em>
         </h2>
-        <div className="gold-divider" />
 
         <div className="services-accordion" role="list">
           {SERVICES.map(service => {
@@ -375,13 +350,13 @@ export default function ServicesAccordion() {
                   onClick={() => setOpenId(isOpen ? '' : service.id)}
                 >
                   <span className="service-name">{service.name}</span>
-                  <span className="service-toggle-icon" aria-hidden="true">▼</span>
+                  <span className="service-toggle-icon" aria-hidden="true"><ChevronIcon /></span>
                 </button>
 
                 <div id={`service-body-${service.id}`} className="service-body" role="region">
                   <div className="packages-grid">
-                    {service.packages.map((pkg, i) => (
-                      <TiltCard key={pkg.name} pkg={pkg} index={i} />
+                    {service.packages.map(pkg => (
+                      <PackageCard key={pkg.name} pkg={pkg} />
                     ))}
                   </div>
                 </div>
@@ -405,7 +380,6 @@ export default function ServicesAccordion() {
         </div>
 
         <div className="menu-header" data-reveal>
-          <span className="eyebrow">Price List</span>
           <h3 className="menu-title">Full Service <em>Menu</em></h3>
           <p className="menu-subtitle">
             Laser, facials, microneedling, hair, threading, waxing &amp; more — all under one roof.
