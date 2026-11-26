@@ -15,14 +15,12 @@ type LongformPageProps = {
 export default function LongformPage({ doc, crumbs, showMap = false }: LongformPageProps) {
   return (
     <article className="seo-page">
-      <header className="seo-hero section-light">
+      <header className="seo-hero section-dark">
         <div className="section-inner">
           <PageBreadcrumbs items={crumbs} />
-          <span className="eyebrow" data-reveal>{doc.eyebrow}</span>
           <h1 className="section-title" data-reveal>
             {doc.h1}{doc.h1Italic ? <> <em>{doc.h1Italic}</em></> : null}
           </h1>
-          <div className="gold-divider" />
           <p className="seo-lede" data-reveal>
             <RichText parts={doc.lede} />
           </p>

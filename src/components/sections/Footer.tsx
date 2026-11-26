@@ -1,4 +1,6 @@
 import Image from 'next/image'
+import Link from 'next/link'
+import ZariBand from '@/components/ui/ZariBand'
 import { AREAS } from '@/data/areas'
 import { SERVICES } from '@/data/services'
 import {
@@ -17,18 +19,22 @@ import WhatsAppIcon from '@/components/ui/WhatsAppIcon'
 export default function Footer() {
   return (
     <>
-      <div className="footer-glass-band footer-cta-dark">
-        <div className="footer-glass-band-inner">
-          <div className="footer-glass-band-copy">
-            <div className="footer-glass-band-eyebrow">Ready to Shine?</div>
-            <h2 className="footer-glass-band-headline">
+      {/* The pallu: the ornate end of the length, where booking lives */}
+      <section className="pallu" aria-labelledby="pallu-heading">
+        <div className="pallu-rules" aria-hidden="true">
+          <ZariBand />
+          <ZariBand tone="deep" />
+        </div>
+        <div className="pallu-inner">
+          <div className="pallu-copy">
+            <h2 id="pallu-heading" className="pallu-headline">
               Book Your <em>Perfect Look</em> Today
             </h2>
-            <p className="footer-cta-sub">
-              Experience personal, polished glam for every celebration that matters.
+            <p className="pallu-sub">
+              Personal, polished glam for every celebration that matters.
             </p>
           </div>
-          <div className="footer-cta-actions">
+          <div className="pallu-actions">
             <a href={PHONE_TEL} className="btn-gold" aria-label={`Call — ${PHONE_DISPLAY}`}>
               <span className="btn-label-full">Call — {PHONE_DISPLAY}</span>
               <span className="btn-label-short">Call to Book</span>
@@ -37,18 +43,18 @@ export default function Footer() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-glass btn-glass-on-dark"
+              className="btn-glass"
             >
-              <WhatsAppIcon size={18} />
+              <WhatsAppIcon size={20} />
               WhatsApp Jass
             </a>
           </div>
         </div>
-      </div>
+      </section>
 
       <footer>
         <div className="footer-inner">
-          <a href="/" className="footer-logo" aria-label="Back to home">
+          <Link href="/" className="footer-logo" aria-label="Back to home">
             <Image
               src="/images/raindrop-logo.png"
               alt={BUSINESS_NAME}
@@ -56,7 +62,7 @@ export default function Footer() {
               height={120}
               className="footer-logo-img"
             />
-          </a>
+          </Link>
 
           <div className="footer-link-cols">
             <nav className="footer-link-col" aria-label="Our main services">
@@ -64,7 +70,7 @@ export default function Footer() {
               <ul>
                 {SERVICES.map(service => (
                   <li key={service.slug}>
-                    <a href={service.href}>{service.name}</a>
+                    <Link href={service.href}>{service.name}</Link>
                   </li>
                 ))}
               </ul>
@@ -74,7 +80,7 @@ export default function Footer() {
               <ul>
                 {AREAS.map(area => (
                   <li key={area.slug}>
-                    <a href={area.href}>{area.name}</a>
+                    <Link href={area.href}>{area.name}</Link>
                   </li>
                 ))}
               </ul>
@@ -94,17 +100,16 @@ export default function Footer() {
             <a href={PHONE_TEL} className="footer-ig">
               {PHONE_DISPLAY}
             </a>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-ig"
+            >
+              <InstagramIcon size={16} gradientId="ig-grad-footer" />
+              {INSTAGRAM_HANDLE}
+            </a>
           </address>
-
-          <a
-            href={INSTAGRAM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="footer-ig"
-          >
-            <InstagramIcon size={14} gradientId="ig-grad-footer" />
-            {INSTAGRAM_HANDLE}
-          </a>
 
           <p className="footer-copy">
             &copy; 2026 {BUSINESS_NAME}

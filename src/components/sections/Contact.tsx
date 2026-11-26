@@ -1,5 +1,6 @@
 import ContactActions from '@/components/sections/ContactActions'
 import InstagramIcon from '@/components/ui/InstagramIcon'
+import ZariBand from '@/components/ui/ZariBand'
 import {
   ADDRESS_FULL,
   ADDRESS_SHORT,
@@ -48,13 +49,12 @@ function StarIcon() {
 
 export default function Contact() {
   return (
-    <section id="contact" className="section-light">
+    <section id="contact" className="section-light contact-section">
       <div className="section-inner">
-        <span className="eyebrow" data-reveal>Contact</span>
+        <ZariBand tone="deep" />
         <h2 className="section-title" data-reveal>
           Beauty Salon Abbotsford — Book <em>Near Me</em>
         </h2>
-        <div className="gold-divider" />
 
         <div className="contact-grid">
           <div className="contact-panel" data-reveal>

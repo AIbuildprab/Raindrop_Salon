@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import ZariBand from '@/components/ui/ZariBand'
 import { HAIR_TRANSFORMATIONS, type HairTransformation } from '@/data/hair-transformations'
 
 /** Pointer travel past which a drag should not be treated as a card tap. */
@@ -211,11 +212,10 @@ export default function HairTransformations() {
   return (
     <section id="transformations" className="section-dark hair-rail-section">
       <div className="section-inner">
-        <span className="eyebrow" data-reveal>Hair Studio</span>
+        <ZariBand />
         <h2 className="section-title" data-reveal>
           Hair <em>Transformations</em>
         </h2>
-        <div className="gold-divider" />
         <p className="hair-rail-lead" data-reveal>
           A closer look at recent colour, balayage and finishing work from the chair.
         </p>
