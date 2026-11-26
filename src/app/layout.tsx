@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Gloock, Hanken_Grotesk } from 'next/font/google'
+import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import { BRAND_NAME } from '@/lib/contact'
 import { resolveSiteUrl } from '@/lib/site-url'
 import './globals.css'
@@ -82,7 +84,11 @@ export default function RootLayout({
         <link rel="preconnect" href="https://f.vimeocdn.com" />
         <link rel="dns-prefetch" href="https://vumbnail.com" />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+        <SpeedInsights />
+      </body>
     </html>
   )
 }
