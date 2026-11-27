@@ -47,7 +47,7 @@ export default function Hero() {
             <div className="hero-arch-inner">
               <Image
                 src={HERO_PHOTO}
-                alt="Bride with traditional jewellery, hair and makeup by Jass"
+                alt="Bride in red and gold with hair and makeup by Jass"
                 fill
                 priority
                 sizes="(max-width: 960px) 80vw, 440px"
