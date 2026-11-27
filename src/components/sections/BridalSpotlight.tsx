@@ -10,14 +10,14 @@ const LOOKS = [
     alt: 'Bridal makeup with kundan jewelry and maang tikka, by Jass',
   },
   {
-    title: 'Western Bridal',
-    copy: 'Soft, timeless bridal looks that photograph beautifully from ceremony to reception.',
+    title: 'Bridal Hair',
+    copy: 'Updos, pearls and hair jewelry set to last from ceremony to reception.',
     photo: '/images/looks/look-b.webp',
     alt: 'Bridal updo with pearl pins and a gold necklace, styled by Jass',
   },
   {
-    title: 'Fusion Bridal',
-    copy: 'The perfect blend of cultural tradition and contemporary elegance.',
+    title: 'Dupatta & Jewelry Styling',
+    copy: 'Hair, makeup, dupatta and jewelry set together so the whole look works.',
     photo: '/images/looks/look-c.webp',
     alt: 'Bridal look with dupatta and jewelry, styled by Jass',
   },
