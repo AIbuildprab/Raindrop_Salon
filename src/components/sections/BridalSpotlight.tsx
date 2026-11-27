@@ -7,19 +7,19 @@ const LOOKS = [
     title: 'South Asian Bridal',
     copy: 'Rich traditional glam with modern polish for Mehndi, Sangeet, and wedding day.',
     photo: '/images/looks/look-a.webp',
-    alt: 'Client with a maang tikka and traditional makeup, styled by Jass',
+    alt: 'Bridal makeup with kundan jewelry and maang tikka, by Jass',
   },
   {
     title: 'Western Bridal',
     copy: 'Soft, timeless bridal looks that photograph beautifully from ceremony to reception.',
     photo: '/images/looks/look-b.webp',
-    alt: 'Client with soft glam makeup and flowing hair, styled by Jass',
+    alt: 'Bridal updo with pearl pins and a gold necklace, styled by Jass',
   },
   {
     title: 'Fusion Bridal',
     copy: 'The perfect blend of cultural tradition and contemporary elegance.',
     photo: '/images/looks/look-c.webp',
-    alt: 'Client in a purple embroidered outfit with polished makeup, styled by Jass',
+    alt: 'Bridal look with dupatta and jewelry, styled by Jass',
   },
 ]
 
