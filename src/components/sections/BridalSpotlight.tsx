@@ -4,19 +4,19 @@ import { whatsappInquireUrl } from '@/lib/contact'
 
 const LOOKS = [
   {
-    title: 'Bridal Makeup',
+    title: 'Makeup',
     copy: 'Polished, long-lasting makeup for Mehndi, Sangeet, and wedding day.',
     photo: '/images/looks/look-a.webp',
     alt: 'Bridal makeup with kundan jewelry and maang tikka, by Jass',
   },
   {
-    title: 'Bridal Hair Styling',
+    title: 'Hair Styling',
     copy: 'Updos, braids and hair accessories set to last from ceremony to reception.',
     photo: '/images/looks/look-b.webp',
     alt: 'Bridal updo with pearl pins and a gold necklace, styled by Jass',
   },
   {
-    title: 'Traditional Bridal Look',
+    title: 'Traditional Look',
     copy: 'Makeup, hair, dupatta and jewelry set together for the complete look.',
     photo: '/images/looks/look-c.webp',
     alt: 'Bridal look with dupatta and jewelry, styled by Jass',
