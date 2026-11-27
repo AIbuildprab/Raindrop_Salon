@@ -14,7 +14,7 @@ import { homeGraph } from '@/lib/schema'
 
 export default function Home() {
   return (
-    <SiteShell>
+    <SiteShell overlayHero>
       <JsonLd data={homeGraph()} />
       <main>
         <Hero />

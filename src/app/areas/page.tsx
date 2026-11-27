@@ -42,7 +42,7 @@ export default function AreasHubPage() {
         })}
       />
       <main>
-        <section className="seo-hero section-dark">
+        <section className="seo-hero section-light">
           <div className="section-inner">
             <PageBreadcrumbs
               items={[
@@ -50,9 +50,11 @@ export default function AreasHubPage() {
                 { name: 'Areas we serve' },
               ]}
             />
+            <span className="eyebrow" data-reveal>Areas we serve</span>
             <h1 className="section-title" data-reveal>
               Fraser Valley, <em>one studio</em>
             </h1>
+            <div className="gold-divider" />
             <p className="seo-lede" data-reveal>
               The chair is at {ADDRESS_FULL}. Hair and makeup travel. Laser and most skin
               services stay in Abbotsford. Pick your city below for the local details.
