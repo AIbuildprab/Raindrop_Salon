@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import ZariBand from '@/components/ui/ZariBand'
 
 const DETAILS = [
   'On-location across the Fraser Valley & Lower Mainland',
@@ -42,21 +41,23 @@ export default function About() {
   return (
     <section id="about" className="section-light">
       <div className="section-inner">
-        <ZariBand tone="deep" />
         <div className="about-grid">
           <div>
+            <span className="eyebrow" data-reveal>About</span>
             <h2 className="section-title" data-reveal>
-              Meet <em>Jass</em>
+              Meet<br />
+              <em>Jass</em>
             </h2>
+            <div className="gold-divider" />
             <p className="about-body" data-reveal>
-              Jass is the artist behind Raindrops — known for warm, polished bridal looks that feel
+              Jass is the artist behind Raindrop — known for warm, polished bridal looks that feel
               personal. From South Asian weddings to Mehndi nights and every celebration in between,
               she brings artistry and care to every appointment.
             </p>
             <div data-stagger>
               {DETAILS.map(detail => (
                 <div key={detail} className="about-detail">
-                  <span className="about-detail-icon" aria-hidden="true" />
+                  <span className="about-detail-icon" aria-hidden="true">✦</span>
                   <span>{detail}</span>
                 </div>
               ))}
@@ -77,7 +78,7 @@ export default function About() {
                 loop
                 playsInline
                 preload={inView ? 'auto' : 'metadata'}
-                aria-label="Raindrops Beauty Salon studio reception"
+                aria-label="Raindrop Beauty Salon studio reception"
               />
             </div>
             <p className="about-media-caption">The studio · Abbotsford</p>

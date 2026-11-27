@@ -1,7 +1,6 @@
 'use client'
 
 import { useRef, useState, useEffect } from 'react'
-import ZariBand from '@/components/ui/ZariBand'
 import { MAPS_URL } from '@/lib/contact'
 
 const GOOGLE_REVIEWS_URL = MAPS_URL
@@ -144,10 +143,11 @@ export default function Reviews() {
   return (
     <section id="reviews" className="section-dark reviews-section">
       <div className="section-inner">
-        <ZariBand />
+        <span className="eyebrow" data-reveal>Client Reviews</span>
         <h2 className="section-title" data-reveal>
           What Clients <em>Say</em>
         </h2>
+        <div className="gold-divider" />
 
         <div className="g-reviews" data-reveal>
           <div className="g-reviews-summary">

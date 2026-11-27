@@ -1,24 +1,9 @@
 import type { Metadata, Viewport } from 'next'
-import { Gloock, Hanken_Grotesk } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { BRAND_NAME } from '@/lib/contact'
 import { resolveSiteUrl } from '@/lib/site-url'
 import './globals.css'
-
-const display = Gloock({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--font-gloock',
-  display: 'swap',
-})
-
-const body = Hanken_Grotesk({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-hanken',
-  display: 'swap',
-})
 
 const title =
   "BEST Beauty Salon Abbotsford - if you're looking for Hair & Makeup near me or Bridal Makeup, Laser Hair Removal & Facials near me - Raindrops Beauty Salon is the place to be"
@@ -28,7 +13,7 @@ const description =
   'Raindrops Beauty Salon. Certified esthetician and hair/makeup artist in Abbotsford, BC. 18+ years making brides shine, with full glam for weddings, Mehndi nights, and every celebration.'
 
 export const viewport: Viewport = {
-  themeColor: '#E2D4C2',
+  themeColor: '#C5A059',
   width: 'device-width',
   initialScale: 1,
 }
@@ -77,7 +62,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en">
       <head>
         <link rel="preconnect" href="https://player.vimeo.com" />
         <link rel="preconnect" href="https://i.vimeocdn.com" />

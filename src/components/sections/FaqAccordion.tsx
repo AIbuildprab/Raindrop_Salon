@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from 'react'
-import ZariBand from '@/components/ui/ZariBand'
 import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from '@/lib/contact'
 
 const FAQS = [
@@ -52,10 +51,11 @@ export default function FaqAccordion() {
   return (
     <section id="faq" className="section-light">
       <div className="section-inner">
-        <ZariBand tone="deep" />
+        <span className="eyebrow" data-reveal>FAQ</span>
         <h2 className="section-title" data-reveal>
           Common <em>Questions</em>
         </h2>
+        <div className="gold-divider" />
 
         <div className="faq-list" data-reveal>
           {FAQS.map((faq, i) => {
@@ -69,11 +69,7 @@ export default function FaqAccordion() {
                   onClick={() => toggle(i)}
                 >
                   <span className="faq-q-text">{faq.q}</span>
-                  <span className="faq-toggle" aria-hidden="true">
-                    <svg viewBox="0 0 12 8" width="14" height="10" fill="none" stroke="currentColor" strokeWidth="1.8">
-                      <path d="M1 1l5 5 5-5" />
-                    </svg>
-                  </span>
+                  <span className="faq-toggle" aria-hidden="true">▼</span>
                 </button>
                 <div id={`faq-answer-${i}`} className="faq-answer" role="region">
                   <div className="faq-answer-inner">{faq.a}</div>

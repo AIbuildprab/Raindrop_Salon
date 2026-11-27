@@ -2,40 +2,61 @@
 
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
 
 const NAV_ITEMS = [
-  { label: 'Bridal', href: '/#bridal' },
-  { label: 'Services', href: '/services' },
-  { label: 'Gallery', href: '/#gallery' },
   { label: 'About', href: '/#about' },
+  { label: 'Services', href: '/services' },
+  { label: 'Areas', href: '/areas' },
+  { label: 'Gallery', href: '/#gallery' },
+  { label: 'Reviews', href: '/#reviews' },
+  { label: 'FAQ', href: '/#faq' },
+  { label: 'Contact', href: '/#contact' },
 ] as const
 
-export default function Nav() {
+type NavProps = {
+  overlayHero?: boolean
+}
+
+export default function Nav({ overlayHero = false }: NavProps) {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(!overlayHero)
+
+  useEffect(() => {
+    if (!overlayHero) {
+      setScrolled(true)
+      return
+    }
+    const onScroll = () => setScrolled(window.scrollY > 60)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [overlayHero])
 
   useEffect(() => {
     if (!open) return
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     const close = () => setOpen(false)
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') close()
-    }
     document.addEventListener('click', close, { once: true })
-    document.addEventListener('keydown', onKey)
     return () => {
       document.body.style.overflow = prev
       document.removeEventListener('click', close)
-      document.removeEventListener('keydown', onKey)
     }
   }, [open])
 
   const handleLinkClick = () => setOpen(false)
 
+  const solid = !overlayHero || scrolled || open
+  const navClass = [
+    solid ? 'scrolled' : 'nav-over-hero',
+    open ? 'is-menu-open' : '',
+  ]
+    .filter(Boolean)
+    .join(' ')
+
   return (
-    <nav id="main-nav" className={open ? 'is-menu-open' : ''} aria-label="Main navigation">
-      <Link href="/" className="nav-wordmark" aria-label="Raindrops Beauty Salon — home">
+    <nav id="main-nav" className={navClass} role="navigation" aria-label="Main navigation">
+      <a href="/" className="nav-wordmark" aria-label="Raindrops Beauty Salon — home">
         <Image
           src="/images/nav-wordmark.png"
           alt="Raindrops Beauty Salon"
@@ -44,46 +65,38 @@ export default function Nav() {
           priority
           className="nav-wordmark-img"
         />
-      </Link>
+      </a>
 
       <ul className="nav-links">
         {NAV_ITEMS.map(item => (
           <li key={item.href}>
-            <Link href={item.href}>{item.label}</Link>
+            <a href={item.href}>{item.label}</a>
           </li>
         ))}
       </ul>
 
-      <Link href="/#contact" className="nav-book-cta">Book Now</Link>
+      <a href="/#contact" className="nav-book-cta">Book Now</a>
 
       <button
         className={`nav-burger${open ? ' is-open' : ''}`}
         aria-label={open ? 'Close menu' : 'Open menu'}
         aria-expanded={open}
-        aria-controls="nav-mobile-menu"
         onClick={e => { e.stopPropagation(); setOpen(v => !v) }}
       >
         <span /><span /><span />
       </button>
 
-      <div
-        id="nav-mobile-menu"
-        className={`nav-mobile-menu${open ? ' is-open' : ''}`}
-        onClick={e => e.stopPropagation()}
-      >
+      <div className={`nav-mobile-menu${open ? ' is-open' : ''}`} onClick={e => e.stopPropagation()}>
         <ul>
           {NAV_ITEMS.map(item => (
             <li key={item.href}>
-              <Link href={item.href} onClick={handleLinkClick} tabIndex={open ? 0 : -1}>{item.label}</Link>
+              <a href={item.href} onClick={handleLinkClick}>{item.label}</a>
             </li>
           ))}
-          <li>
-            <Link href="/areas" onClick={handleLinkClick} tabIndex={open ? 0 : -1}>Areas we serve</Link>
-          </li>
         </ul>
-        <Link href="/#contact" className="btn-gold nav-mobile-cta" onClick={handleLinkClick} tabIndex={open ? 0 : -1}>
+        <a href="/#contact" className="btn-gold nav-mobile-cta" onClick={handleLinkClick}>
           Book Now
-        </Link>
+        </a>
       </div>
     </nav>
   )

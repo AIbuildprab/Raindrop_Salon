@@ -41,7 +41,7 @@ export default function ServicesHubPage() {
         })}
       />
       <main>
-        <section className="seo-hero section-dark">
+        <section className="seo-hero section-light">
           <div className="section-inner">
             <PageBreadcrumbs
               items={[
@@ -49,9 +49,11 @@ export default function ServicesHubPage() {
                 { name: 'Services' },
               ]}
             />
+            <span className="eyebrow" data-reveal>Services</span>
             <h1 className="section-title" data-reveal>
               What we <em>do</em>
             </h1>
+            <div className="gold-divider" />
             <p className="seo-lede" data-reveal>
               Bridal mornings, laser series, and full glam for everything in between. Jass has
               been doing this in Abbotsford for 18 years. The full price list is still on the
