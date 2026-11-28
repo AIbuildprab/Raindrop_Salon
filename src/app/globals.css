@@ -26,6 +26,9 @@
   --gold:         #C5A059;
   --gold-bright:  #D4AF37;
   --gold-deep:    #8B6F38;
+  /* Light start of the button gradient: keeps espresso label text ≥4.5:1 across the whole button */
+  --gold-cta-start: #B8964C;
+  --gold-cta-text:  var(--text-primary);
   /* Readable gold on taupe/cream sections */
   --gold-ink:     #5C4218;
   --gold-pale:    rgba(197,160,89,0.15);
@@ -175,11 +178,11 @@ h1, h2, h3, h4 {
   align-items: center;
   gap: 0.5rem;
   padding: 0.9rem 2.2rem;
-  background: linear-gradient(135deg, var(--gold-deep) 0%, var(--gold) 48%, var(--gold-bright) 100%);
-  color: var(--text-on-dark);
+  background: linear-gradient(135deg, var(--gold-cta-start) 0%, var(--gold) 48%, var(--gold-bright) 100%);
+  color: var(--gold-cta-text);
   font-family: var(--font-sans);
   font-size: 0.88rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-decoration: none;
   border: none;
@@ -402,8 +405,8 @@ h1, h2, h3, h4 {
   padding: 0.65rem 1.5rem;
   border-radius: 0;
   border: 1px solid transparent;
-  background: linear-gradient(135deg, var(--gold-deep) 0%, var(--gold) 48%, var(--gold-bright) 100%);
-  color: var(--text-on-dark);
+  background: linear-gradient(135deg, var(--gold-cta-start) 0%, var(--gold) 48%, var(--gold-bright) 100%);
+  color: var(--gold-cta-text);
   font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 600;
@@ -415,7 +418,7 @@ h1, h2, h3, h4 {
 }
 .nav-book-cta:hover {
   filter: brightness(1.06);
-  color: var(--text-on-dark);
+  color: var(--gold-cta-text);
   transform: translateY(-1px);
   box-shadow: 0 6px 20px rgba(139,111,56,0.38);
 }
@@ -2095,6 +2098,8 @@ video.ig-cell-image {
   color: var(--gold-ink);
   margin-bottom: 0.6rem;
 }
+/* The CTA band is espresso: the dark gold ink used on cream is nearly invisible there */
+.footer-cta-dark .footer-glass-band-eyebrow { color: var(--gold-bright); }
 .footer-glass-band-headline {
   font-family: var(--font-serif);
   font-size: clamp(1.5rem, 3vw, 2.2rem);

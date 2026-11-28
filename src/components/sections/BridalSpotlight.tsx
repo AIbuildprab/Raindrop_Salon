@@ -39,7 +39,7 @@ export default function BridalSpotlight() {
             >
               <h3 className="bridal-card-title">{look.title}</h3>
               <p className="bridal-card-copy">{look.copy}</p>
-              <span className="bridal-card-link">Explore on WhatsApp →</span>
+              <span className="bridal-card-link">Book this look on WhatsApp →</span>
             </a>
           ))}
         </div>

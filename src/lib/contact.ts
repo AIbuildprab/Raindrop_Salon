@@ -69,6 +69,8 @@ export function whatsappInquireUrl(serviceName: string, category: string) {
 
 /** Prefills a WhatsApp chat from the contact service dropdown. */
 export function whatsappTopicUrl(topic: string) {
-  const text = `Hi Jass, I'd like to book ${topic}.`
+  const text = topic
+    ? `Hi Jass, I'd like to book ${topic}.`
+    : `Hi Jass, I'd like to book an appointment.`
   return `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`
 }
