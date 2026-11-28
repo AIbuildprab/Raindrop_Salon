@@ -194,9 +194,6 @@ export default function Reviews() {
 
                     <div className="g-review-rating">
                       <Stars className="g-review-stars" />
-                      <span className="g-review-verified" aria-label="Verified">
-                        ✓
-                      </span>
                     </div>
 
                     <p className="g-review-text">{shown}</p>

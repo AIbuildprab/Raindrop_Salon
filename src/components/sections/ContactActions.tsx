@@ -24,7 +24,7 @@ function PhoneIcon() {
 }
 
 export default function ContactActions() {
-  const [topic, setTopic] = useState<(typeof TOPICS)[number]>('Hair')
+  const [topic, setTopic] = useState<'' | (typeof TOPICS)[number]>('')
 
   return (
     <div className="contact-actions">
@@ -33,8 +33,9 @@ export default function ContactActions() {
         <select
           className="contact-topic-select"
           value={topic}
-          onChange={event => setTopic(event.target.value as (typeof TOPICS)[number])}
+          onChange={event => setTopic(event.target.value as '' | (typeof TOPICS)[number])}
         >
+          <option value="">Choose a service</option>
           {TOPICS.map(option => (
             <option key={option} value={option}>
               {option}
@@ -60,7 +61,7 @@ export default function ContactActions() {
           <WhatsAppIcon size={18} />
           <span className="contact-cta-text">
             <span className="contact-cta-title">WhatsApp</span>
-            <span className="contact-cta-sub">Replies within the hour</span>
+            <span className="contact-cta-sub">Message Jass directly</span>
           </span>
         </a>
       </div>

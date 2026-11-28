@@ -344,8 +344,13 @@ function TiltCard({ pkg, index }: { pkg: Package; index: number }) {
         </div>
       ))}
 
-      <a href={PHONE_TEL} className="pkg-cta">
-        Inquire to Book <span aria-hidden="true">→</span>
+      <a
+        href={whatsappInquireUrl(pkg.name, 'Package')}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="pkg-cta"
+      >
+        Book on WhatsApp <span aria-hidden="true">→</span>
       </a>
     </div>
   )
